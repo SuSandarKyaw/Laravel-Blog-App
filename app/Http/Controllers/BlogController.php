@@ -4,17 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\Category;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class BlogController extends Controller
 {
     function index() {   
     return view('blogs.index',[
-        'blogs'=>Blog::latest()->filter(request(['search','category','username']))->paginate(6)->withQueryString(),
-        
+        'blogs'=>Blog::latest()->filter(request(['search','category','username']))->paginate(6)->withQueryString(),      
     ]);
 }
-
 function show(Blog $blog){
         return view('blogs.show',[
         'blog'=>$blog,
@@ -31,5 +32,6 @@ public function subscriptionHandler(Blog $blog){
 
     return back();
 }
+
 
 }

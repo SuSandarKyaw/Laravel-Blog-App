@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class CheckSomething
+class MustBeAdmin
 {
     /**
      * Handle an incoming request.
@@ -15,6 +15,9 @@ class CheckSomething
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if(auth()->guest() || !auth()->user()->is_admin){
+        abort(403);
+    }
         return $next($request);
     }
 }
